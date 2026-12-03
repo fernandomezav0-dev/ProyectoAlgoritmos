@@ -1,0 +1,14 @@
+target/
+datos/
+docs/recursos/
+*.docx
+*.pptx
+*.class
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+nb-configuration.xml
