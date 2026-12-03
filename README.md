@@ -77,3 +77,4 @@ Al iniciar, `ConexionBD` arranca una instancia embebida de MariaDB 10.11 mediant
 - `JFrameMovimientos`: cambios de área o puesto, bajas, reincorporaciones, consulta de la pila LIFO y reversión del último movimiento permitido.
 - `JFrameSolicitudesRRHH`: registro de solicitudes con sustento mínimo de 20 caracteres y atención del frente de la cola.
 - `JFrameReportesRRHH`: filtros por área y estado, conteo por área, recorridos e historial laboral con botones Anterior y Siguiente.
+ 
