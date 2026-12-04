@@ -1,8 +1,11 @@
 target/
 datos/
 docs/recursos/
+docs/reportes/
 *.docx
 *.pptx
+*.pdf
+*.xlsx
 *.class
 *.log
 *.tmp
