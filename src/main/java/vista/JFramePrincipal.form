@@ -87,7 +87,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="2a" green="17" red="f" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Sistema de Gestión de RRHH"/>
+                <Property name="text" type="java.lang.String" value="Sistema de Gesti&#xf3;n de RRHH"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="lblSubtitulo">
@@ -98,7 +98,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="69" green="55" red="47" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Módulos de áreas, colaboradores, movimientos, solicitudes y reportes"/>
+                <Property name="text" type="java.lang.String" value="M&#xf3;dulos de &#xe1;reas, colaboradores, movimientos, solicitudes y reportes"/>
               </Properties>
             </Component>
           </SubComponents>
@@ -134,7 +134,7 @@
             </Component>
             <Component class="javax.swing.JButton" name="btnRecargar">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Recargar BD"/>
+                <Property name="text" type="java.lang.String" value="Restablecer conexi&#xf3;n"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRecargarActionPerformed"/>
@@ -256,7 +256,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="2a" green="17" red="f" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Estado del AVL y guía"/>
+                <Property name="text" type="java.lang.String" value="Estado del AVL y gu&#xed;a"/>
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
@@ -330,7 +330,7 @@
         </Component>
         <Component class="javax.swing.JButton" name="btnAreas">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Áreas"/>
+            <Property name="text" type="java.lang.String" value="&#xc1;reas"/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAreasActionPerformed"/>
@@ -366,6 +366,14 @@
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnReportesActionPerformed"/>
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnExportar">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Exportar"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnExportarActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>

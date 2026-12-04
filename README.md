@@ -8,7 +8,7 @@ Para ejecutar el proyecto solo necesitas descargar o clonar este repositorio y a
 
 - JDK 21 o superior.
 - Apache NetBeans con soporte Maven integrado (o Apache Maven 3.9 o superior si ejecutas por consola).
-- Conexión a internet en el primer arranque para que Maven descargue automáticamente las dependencias de `pom.xml` (`FlatLaf`, `mariadb-java-client`, `mariaDB4j` y `JUnit 5`).
+- Conexión a internet en el primer arranque para que Maven descargue automáticamente las dependencias de `pom.xml` (`FlatLaf`, `mariadb-java-client`, `mariaDB4j`, `Apache POI`, `OpenPDF` y `JUnit 5`).
 
 ## Cómo descargar y abrir el proyecto
 
@@ -40,16 +40,19 @@ El código se organiza por paquetes Maven y usa interfaces Java para desacoplar 
 | `estructuras` | Implementaciones manuales de `AVLColaboradores`, `ListaDoble`, `ColaPrioridad` y `Pila`. |
 | `persistencia` | Interfaces (`IConexionBD`, `IUnitOfWork`, repositorios por entidad) y acceso JDBC a MariaDB portable (`ConexionBD`, `JdbcUnitOfWork` y repositorios `Jdbc*`). |
 | `patrones` | Interfaz `ISistemaRRHH`, fachada `SistemaRRHHFacade` y fábrica `EntidadFactory`. |
-| `util` | Catálogos en arreglos (`Catalogos`) y configuración visual Swing con FlatLaf (`Interfaz`). |
-| `vista` | Siete ventanas `JFrame` con sus formularios `.form` nativos de Apache NetBeans. |
+| `servicios` | Servicios modulares por responsabilidad (`ContextoRRHH`, `DatosInicialesService`, `AreaService`, `ColaboradorService`, `MovimientoService` y `SolicitudService`). |
+| `reportes` | Patrón Strategy para exportación (`IExportadorFormato`, `ExportadorExcel`, `ExportadorPdf`, `ConstructorReportes` y `TablaReporte`). |
+| `util` | Catálogos en arreglos (`Catalogos`), configuración visual Swing con FlatLaf (`Interfaz`) y fachada `ExportadorReportes`. |
+| `vista` | Ocho ventanas `JFrame` con sus formularios `.form` nativos de Apache NetBeans. |
 
 Patrones aplicados en el código:
 
-- Singleton en `ConexionBD` y `SistemaRRHHFacade` para compartir la instancia de MariaDB portable y el estado del sistema entre las siete ventanas.
+- Singleton en `ConexionBD` y `SistemaRRHHFacade` para compartir la instancia de MariaDB portable y el estado del sistema entre las ocho ventanas.
 - Facade en `SistemaRRHHFacade` (`ISistemaRRHH`) como único punto de coordinación para la interfaz gráfica.
 - Unit of Work en `IUnitOfWork` y `JdbcUnitOfWork` para ejecutar operaciones con confirmación o reversión atómica en la base de datos.
 - Repository en `IAreaRepository`, `IColaboradorRepository`, `IMovimientoRepository` e `ISolicitudRepository` para encapsular el SQL.
 - Factory en `EntidadFactory` para centralizar la construcción y validación inicial de las entidades.
+- Strategy en `IExportadorFormato` (`ExportadorExcel` y `ExportadorPdf`) y separación por responsabilidad única (SRP) en `servicios` para mantener cada clase de lógica por debajo de ~215 líneas.
 
 ## Estructuras de datos implementadas
 
@@ -70,11 +73,12 @@ Al iniciar, `ConexionBD` arranca una instancia embebida de MariaDB 10.11 mediant
 
 ## Pantallas disponibles
 
-- `JFramePrincipal`: acceso a los seis módulos, métricas del árbol AVL y estado de MariaDB.
+- `JFramePrincipal`: acceso a los módulos del sistema, métricas del árbol AVL, estado de MariaDB y botón para restablecer conexión.
 - `JFrameArea`: creación de áreas con relación padre-hijo, cambio de estado y eliminación de áreas hoja sin dependencias.
 - `JFrameOrganigrama`: vista de árbol (`JTree`), recorrido por niveles (BFS), recorrido en preorden y ruta desde `AREA-0000`.
 - `JFrameColaborador`: registro, búsqueda por código en el AVL, listado inorden, eliminación permitida y esquema visual del AVL.
 - `JFrameMovimientos`: cambios de área o puesto, bajas, reincorporaciones, consulta de la pila LIFO y reversión del último movimiento permitido.
 - `JFrameSolicitudesRRHH`: registro de solicitudes con sustento mínimo de 20 caracteres y atención del frente de la cola.
 - `JFrameReportesRRHH`: filtros por área y estado, conteo por área, recorridos e historial laboral con botones Anterior y Siguiente.
+- `JFrameExportarReportes`: selección de reportes individuales o consolidados para exportar en Excel (`.xlsx`) y PDF (`.pdf`) usando el explorador nativo del sistema operativo.
  

@@ -296,6 +296,7 @@ public class JFrameReportesRRHH extends javax.swing.JFrame {
         btnHistorial = new javax.swing.JButton();
         btnAnterior = new javax.swing.JButton();
         btnSiguiente = new javax.swing.JButton();
+        btnExportar = new javax.swing.JButton();
         btnVolver = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -436,6 +437,14 @@ public class JFrameReportesRRHH extends javax.swing.JFrame {
         });
         pnlAcciones.add(btnSiguiente);
 
+        btnExportar.setText("Exportar...");
+        btnExportar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExportarActionPerformed(evt);
+            }
+        });
+        pnlAcciones.add(btnExportar);
+
         btnVolver.setText("Volver");
         btnVolver.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -496,9 +505,14 @@ public class JFrameReportesRRHH extends javax.swing.JFrame {
         dispose();
     }//GEN-LAST:event_btnVolverActionPerformed
 
+    private void btnExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportarActionPerformed
+        new JFrameExportarReportes(servicio, null).setVisible(true);
+    }//GEN-LAST:event_btnExportarActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnterior;
     private javax.swing.JButton btnConteoArea;
+    private javax.swing.JButton btnExportar;
     private javax.swing.JButton btnHistorial;
     private javax.swing.JButton btnInordenAVL;
     private javax.swing.JButton btnOrganigramaBFS;

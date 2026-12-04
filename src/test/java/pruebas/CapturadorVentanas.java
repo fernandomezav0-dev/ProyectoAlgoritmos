@@ -24,6 +24,7 @@ import persistencia.ConexionBD;
 import util.Interfaz;
 import vista.JFrameArea;
 import vista.JFrameColaborador;
+import vista.JFrameExportarReportes;
 import vista.JFrameMovimientos;
 import vista.JFrameOrganigrama;
 import vista.JFramePrincipal;
@@ -81,6 +82,7 @@ public final class CapturadorVentanas {
                 reportes.mostrarConteoPorArea();
             }
             guardar(reportes, carpeta.resolve("JFrameReportesRRHH.png"));
+            guardar(new JFrameExportarReportes(servicio), carpeta.resolve("JFrameExportarReportes.png"));
         };
         if (SwingUtilities.isEventDispatchThread()) {
             tarea.run();

@@ -6,6 +6,7 @@ package vista;
 
 import estructuras.AVLColaboradores;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import patrones.ISistemaRRHH;
 import util.Interfaz;
@@ -86,7 +87,8 @@ public class JFramePrincipal extends javax.swing.JFrame {
         sb.append("3. Colaboradores: registro, búsqueda y eliminación en AVL, más el esquema del árbol.\n");
         sb.append("4. Movimientos: registro en pila LIFO, consulta de la cima y reversión del último cambio.\n");
         sb.append("5. Solicitudes: cola por prioridad y atención de la solicitud del frente.\n");
-        sb.append("6. Reportes: filtros por área y estado, conteos y recorrido del historial.");
+        sb.append("6. Reportes: filtros por área y estado, conteos y recorrido del historial.\n");
+        sb.append("7. Exportar: descarga de reportes individuales o consolidados en Excel (.xlsx) y PDF.");
         txtResumen.setText(sb.toString());
         txtResumen.setCaretPosition(0);
     }
@@ -122,6 +124,7 @@ public class JFramePrincipal extends javax.swing.JFrame {
         btnMovimientos = new javax.swing.JButton();
         btnSolicitudes = new javax.swing.JButton();
         btnReportes = new javax.swing.JButton();
+        btnExportar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Sistema de RRHH - Panel principal");
@@ -135,12 +138,12 @@ public class JFramePrincipal extends javax.swing.JFrame {
         pnlTitulos.setBackground(new java.awt.Color(255, 255, 255));
         pnlTitulos.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
-        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 22));
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(15, 23, 42));
         lblTitulo.setText("Sistema de Gestión de RRHH");
         pnlTitulos.add(lblTitulo);
 
-        lblSubtitulo.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        lblSubtitulo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblSubtitulo.setForeground(new java.awt.Color(71, 85, 105));
         lblSubtitulo.setText("Módulos de áreas, colaboradores, movimientos, solicitudes y reportes");
         pnlTitulos.add(lblSubtitulo);
@@ -150,12 +153,12 @@ public class JFramePrincipal extends javax.swing.JFrame {
         pnlEstado.setBackground(new java.awt.Color(255, 255, 255));
         pnlEstado.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 6));
 
-        lblEstadoBD.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        lblEstadoBD.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblEstadoBD.setForeground(new java.awt.Color(29, 78, 216));
         lblEstadoBD.setText("BD: sin estado");
         pnlEstado.add(lblEstadoBD);
 
-        btnRecargar.setText("Recargar BD");
+        btnRecargar.setText("Restablecer conexión");
         btnRecargar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRecargarActionPerformed(evt);
@@ -175,7 +178,7 @@ public class JFramePrincipal extends javax.swing.JFrame {
         pnlTabla.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 0, 4, 12));
         pnlTabla.setLayout(new java.awt.BorderLayout(0, 8));
 
-        lblResumenTabla.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        lblResumenTabla.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblResumenTabla.setForeground(new java.awt.Color(15, 23, 42));
         lblResumenTabla.setText("Estructuras en memoria");
         pnlTabla.add(lblResumenTabla, java.awt.BorderLayout.NORTH);
@@ -187,7 +190,15 @@ public class JFramePrincipal extends javax.swing.JFrame {
             new String [] {
                 "Estructura", "Tipo", "Registros", "Detalle"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         scpResumen.setViewportView(tblResumen);
 
         pnlTabla.add(scpResumen, java.awt.BorderLayout.CENTER);
@@ -198,7 +209,7 @@ public class JFramePrincipal extends javax.swing.JFrame {
         pnlLateral.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 12, 4, 0));
         pnlLateral.setLayout(new java.awt.BorderLayout(0, 8));
 
-        lblResumenLateral.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        lblResumenLateral.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblResumenLateral.setForeground(new java.awt.Color(15, 23, 42));
         lblResumenLateral.setText("Estado del AVL y guía");
         pnlLateral.add(lblResumenLateral, java.awt.BorderLayout.NORTH);
@@ -265,6 +276,14 @@ public class JFramePrincipal extends javax.swing.JFrame {
         });
         pnlAcciones.add(btnReportes);
 
+        btnExportar.setText("Exportar");
+        btnExportar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExportarActionPerformed(evt);
+            }
+        });
+        pnlAcciones.add(btnExportar);
+
         getContentPane().add(pnlAcciones, java.awt.BorderLayout.SOUTH);
 
         pack();
@@ -274,6 +293,7 @@ public class JFramePrincipal extends javax.swing.JFrame {
         Interfaz.ejecutar(this, () -> {
             servicio.recargarDesdeBaseDatos();
             cargarResumen();
+            JOptionPane.showMessageDialog(this, "Conexión con la base de datos restablecida.", "Conexión", JOptionPane.INFORMATION_MESSAGE);
         });
     }//GEN-LAST:event_btnRecargarActionPerformed
 
@@ -301,9 +321,14 @@ public class JFramePrincipal extends javax.swing.JFrame {
         abrirModulo(new JFrameReportesRRHH(servicio, this::cargarResumen));
     }//GEN-LAST:event_btnReportesActionPerformed
 
+    private void btnExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportarActionPerformed
+        abrirModulo(new JFrameExportarReportes(servicio, this::cargarResumen));
+    }//GEN-LAST:event_btnExportarActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAreas;
     private javax.swing.JButton btnColaboradores;
+    private javax.swing.JButton btnExportar;
     private javax.swing.JButton btnMovimientos;
     private javax.swing.JButton btnOrganigrama;
     private javax.swing.JButton btnRecargar;

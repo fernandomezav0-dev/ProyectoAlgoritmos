@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import patrones.SistemaRRHHFacade;
 import persistencia.ConexionBD;
+import util.ExportadorReportes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -324,5 +325,26 @@ public final class SistemaRRHHTest {
         assertEquals("PENDIENTE", solEncontrada[0].estado);
         assertNotNull(solEncontrada[0].movimientoAsociado);
         assertEquals(nuevoMov.id, solEncontrada[0].movimientoAsociado.id);
+    }
+
+    @Test
+    @Order(6)
+    void probarExportacionExcelYPdf() throws IOException {
+        Path carpetaSalida = directorioTemporal.resolve("exportaciones");
+        Path archivoXlsx = carpetaSalida.resolve("consolidado.xlsx");
+        Path archivoPdf = carpetaSalida.resolve("consolidado.pdf");
+
+        ExportadorReportes.exportarExcel(sistema, ExportadorReportes.Seccion.values(), archivoXlsx);
+        ExportadorReportes.exportarPdf(sistema, ExportadorReportes.Seccion.values(), archivoPdf);
+
+        assertTrue(Files.exists(archivoXlsx));
+        assertTrue(Files.size(archivoXlsx) > 1000);
+        assertTrue(Files.exists(archivoPdf));
+        assertTrue(Files.size(archivoPdf) > 1000);
+
+        Path individualPdf = carpetaSalida.resolve("organigrama.pdf");
+        ExportadorReportes.exportarPdf(sistema, new ExportadorReportes.Seccion[]{ExportadorReportes.Seccion.ORGANIGRAMA}, individualPdf);
+        assertTrue(Files.exists(individualPdf));
+        assertTrue(Files.size(individualPdf) > 500);
     }
 }
